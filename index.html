@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FitLife App</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background:#f5f5f5;
+}
+
+header{
+    background:#2c7a7b;
+    color:white;
+    text-align:center;
+    padding:60px 20px;
+}
+
+section{
+    padding:40px;
+}
+
+.card{
+    background:white;
+    max-width:900px;
+    margin:auto;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.pricing{
+    display:flex;
+    gap:20px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.plan{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    width:250px;
+    text-align:center;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.review{
+    background:white;
+    padding:20px;
+    margin:15px auto;
+    max-width:700px;
+    border-radius:10px;
+}
+
+form{
+    background:white;
+    max-width:800px;
+    margin:auto;
+    padding:25px;
+    border-radius:10px;
+}
+
+fieldset{
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-top:10px;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    box-sizing:border-box;
+}
+
+button{
+    background:#2c7a7b;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+.inline{
+    width:auto;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>FitLife App</h1>
+
+<p>
+Entrena, mejora tu salud y alcanza tus objetivos desde una sola aplicación.
+</p>
+
+</header>
+
+<section>
+
+<div class="card">
+
+<h2>¿Qué es FitLife?</h2>
+
+<p>
+FitLife es una aplicación diseñada para ayudarte a entrenar,
+llevar control de tu alimentación y seguir tu progreso físico.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2 style="text-align:center;">Planes</h2>
+
+<div class="pricing">
+
+<div class="plan">
+<h3>Gratis</h3>
+<p>$0/mes</p>
+<p>Rutinas básicas</p>
+</div>
+
+<div class="plan">
+<h3>Premium</h3>
+<p>$9.99/mes</p>
+<p>Planes personalizados</p>
+</div>
+
+<div class="plan">
+<h3>Pro</h3>
+<p>$19.99/mes</p>
+<p>Entrenador virtual</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2 style="text-align:center;">Reseñas</h2>
+
+<div class="review">
+★★★★★ "La mejor app fitness que usé." - Sofía
+</div>
+
+<div class="review">
+★★★★★ "Muy fácil de usar." - Martín
+</div>
+
+<div class="review">
+★★★★★ "Me ayudó a organizar mis entrenamientos." - Valentina
+</div>
+
+</section>
+
+<section>
+
+<h2 style="text-align:center;">Registro de Usuario</h2>
+
+<form action="TU_ENDPOINT_DE_FORMSPREE" method="POST">
+
+<fieldset>
+
+<legend>Información Personal</legend>
+
+<label for="nombre">Nombre Completo</label>
+<input
+type="text"
+id="nombre"
+name="nombre"
+required
+autocomplete="name"
+placeholder="Nombre y apellido">
+
+<label for="email">Correo Electrónico</label>
+<input
+type="email"
+id="email"
+name="email"
+required
+autocomplete="email"
+placeholder="ejemplo@gmail.com">
+
+<label for="password">Contraseña</label>
+<input
+type="password"
+id="password"
+name="password"
+required
+autocomplete="new-password"
+minlength="8">
+
+<label for="edad">Edad</label>
+<input
+type="number"
+id="edad"
+name="edad"
+required
+min="13"
+max="100">
+
+<label for="fecha">Fecha de Nacimiento</label>
+<input
+type="date"
+id="fecha"
+name="fecha_nacimiento"
+required>
+
+</fieldset>
+
+<fieldset>
+
+<legend>Cuenta</legend>
+
+<label for="usuario">Nombre de Usuario</label>
+
+<input
+type="text"
+id="usuario"
+name="usuario"
+required
+pattern="[A-Za-z0-9]{5,12}"
+minlength="5"
+maxlength="12"
+placeholder="5 a 12 caracteres">
+
+<label for="pais">País</label>
+
+<select id="pais" name="pais" required>
+
+<option value="">Seleccione</option>
+<option>Argentina</option>
+<option>Chile</option>
+<option>Uruguay</option>
+<option>Brasil</option>
+<option>España</option>
+
+</select>
+
+<label for="ciudad">Ciudad</label>
+
+<input
+list="ciudades"
+id="ciudad"
+name="ciudad"
+required>
+
+<datalist id="ciudades">
+<option value="Buenos Aires">
+<option value="Córdoba">
+<option value="Rosario">
+<option value="Mendoza">
+<option value="Madrid">
+</datalist>
+
+</fieldset>
+
+<fieldset>
+
+<legend>Preferencias</legend>
+
+<p>Género</p>
+
+<input class="inline" type="radio" id="m" name="genero" value="Masculino" required>
+<label for="m">Masculino</label>
+
+<input class="inline" type="radio" id="f" name="genero" value="Femenino">
+<label for="f">Femenino</label>
+
+<input class="inline" type="radio" id="o" name="genero" value="Otro">
+<label for="o">Otro</label>
+
+<p>Intereses</p>
+
+<input class="inline" type="checkbox" id="musculacion" name="intereses" value="Musculacion">
+<label for="musculacion">Musculación</label>
+
+<input class="inline" type="checkbox" id="running" name="intereses" value="Running">
+<label for="running">Running</label>
+
+<input class="inline" type="checkbox" id="yoga" name="intereses" value="Yoga">
+<label for="yoga">Yoga</label>
+
+<label for="bio">Biografía</label>
+
+<textarea
+id="bio"
+name="biografia"
+maxlength="250"
+placeholder="Cuéntanos sobre ti">
+</textarea>
+
+</fieldset>
+
+<button type="submit">
+Registrarme
+</button>
+
+</form>
+
+</section>
+
+<section>
+
+<h2 style="text-align:center;">Contacto</h2>
+
+<form action="TU_ENDPOINT_DE_FORMSPREE" method="POST">
+
+<label for="contactonombre">
+Nombre
+</label>
+
+<input
+type="text"
+id="contactonombre"
+name="nombre_contacto"
+required>
+
+<label for="contactoemail">
+Email
+</label>
+
+<input
+type="email"
+id="contactoemail"
+name="email_contacto"
+required>
+
+<label for="motivo">
+Motivo de contacto
+</label>
+
+<select
+id="motivo"
+name="motivo"
+required>
+
+<option value="">Seleccione</option>
+<option>Problema técnico</option>
+<option>Consulta</option>
+<option>Sugerencia</option>
+<option>Reclamo</option>
+
+</select>
+
+<label for="mensaje">
+Mensaje
+</label>
+
+<textarea
+id="mensaje"
+name="mensaje"
+required>
+</textarea>
+
+<input
+class="inline"
+type="checkbox"
+id="terminos"
+name="terminos"
+required>
+
+<label for="terminos">
+Acepto los términos y condiciones
+</label>
+
+<br><br>
+
+<button type="submit">
+Enviar
+</button>
+
+</form>
+
+</section>
+
+</body>
+</html>
